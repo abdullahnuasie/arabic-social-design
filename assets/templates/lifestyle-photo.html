@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!--
+  TEMPLATE  lifestyle-photo · بوست لايف ستايل تحريري · 1080×1350 · two versions in one file:
+    1) "photo"    full-bleed photo + magazine overlay (needs a real photo; veil keeps text legible)
+    2) "sunlit"   photo-free: warm wall, sunlight and palm shadow (kit/textures/leaf-shadow.svg)
+  Edit:  :root tokens · .latin caps label · h1 (≤ 5 words) · .lead (≤ 16 words) · .brand
+  Photo: replace .photo-placeholder with  <img src="images/photo.jpg" alt="">  and set --focus to keep the
+         subject in frame (e.g. style="--focus: 50% 30%"). Text sits on the darker part; move .copy if needed.
+-->
+<link rel="stylesheet" href="kit/fonts/fonts.css">
+<link rel="stylesheet" href="kit/base.css">
+<link rel="stylesheet" href="kit/icons.css">
+<style>
+  :root {
+    --bg: #E9DCCB; --ink: #2F261F; --muted: #5E4E42; --accent: #B0623E;
+    --font-display: 'El Messiri'; --font-body: 'IBM Plex Sans Arabic'; --font-latin: 'Cormorant Garamond';
+    --m: 76px; --grain: .1;
+  }
+  .brandbar { position: absolute; top: var(--m); right: var(--m); left: var(--m); display: flex; justify-content: space-between; align-items: center; }
+  .brandbar .brand { font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.2; }
+  .brandbar .latin { font-size: 30px; font-style: italic; }
+
+  /* 1 · photo version */
+  .on-photo { color: #FFF8EF; }
+  .on-photo .copy { position: absolute; right: var(--m); left: var(--m); bottom: 110px; display: flex; flex-direction: column; gap: 22px; }
+  .on-photo .latin.caps { font-size: 28px; opacity: .9; }
+  .on-photo h1 { font-size: 112px; line-height: 1.18; max-width: 820px; }
+  .on-photo .lead { font-size: 36px; max-width: 700px; opacity: .92; }
+
+  /* 2 · sunlit wall version */
+  .sunlit { background: var(--bg); }
+  .sunlit .copy { position: absolute; right: var(--m); top: 300px; width: 640px; display: flex; flex-direction: column; gap: 26px; }
+  .sunlit .latin.caps { font-size: 28px; color: #8A4527; }
+  .sunlit h1 { font-size: 120px; line-height: 1.16; }
+  .sunlit .lead { font-size: 38px; color: var(--muted); }
+  .sunlit .vase { position: absolute; left: 120px; bottom: 0; width: 330px; height: 600px; }
+  .sunlit .shelf { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: #D9C6AE; }
+  .sunlit .shelf::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: rgba(255,255,255,.35); }
+  .sunlit .foot { position: absolute; bottom: 64px; right: var(--m); color: var(--ink); font-size: 28px; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+  <!-- 1 · full-bleed photo -->
+  <section class="canvas grain on-photo" data-format="portrait" data-name="photo">
+    <div class="photo fill"><div class="photo-placeholder fill">صورة لايف ستايل (طولية)</div></div>
+    <div class="fill veil-bottom"></div>
+    <div class="fill veil-top" style="opacity:.6"></div>
+    <div class="brandbar"><span class="brand">اسم البراند</span><span class="latin">vol. 03</span></div>
+    <div class="copy">
+      <span class="latin caps">slow mornings</span>
+      <h1>صباحات هادئة تشبهك</h1>
+      <p class="lead">قهوتك، ضوء الشمس، وعشر دقائق لنفسك قبل زحمة اليوم.</p>
+    </div>
+  </section>
+
+  <!-- 2 · photo-free sunlit wall -->
+  <section class="canvas grain sunlit" data-format="portrait" data-name="sunlit">
+    <div class="fill sunlight"></div>
+    <img class="fill leaf-shadow" src="kit/textures/leaf-shadow.svg" alt="" style="--shadow-strength:.2">
+    <div class="shelf"></div>
+    <svg class="vase" viewBox="0 0 330 600" aria-hidden="true">
+      <path d="M165 40 C150 140 120 210 150 300" stroke="#5C6B47" stroke-width="6" fill="none"/>
+      <path d="M170 60 C200 150 230 220 190 300" stroke="#5C6B47" stroke-width="6" fill="none"/>
+      <ellipse cx="128" cy="170" rx="40" ry="16" fill="#6E7D55" transform="rotate(-40 128 170)"/>
+      <ellipse cx="212" cy="190" rx="44" ry="16" fill="#7D8C60" transform="rotate(35 212 190)"/>
+      <ellipse cx="140" cy="250" rx="34" ry="13" fill="#7D8C60" transform="rotate(-25 140 250)"/>
+      <ellipse cx="160" cy="50" rx="26" ry="11" fill="#6E7D55" transform="rotate(-70 160 50)"/>
+      <path d="M95 300 Q165 270 235 300 L250 470 Q165 520 80 470 Z" fill="#C98F6B"/>
+      <path d="M95 300 Q165 270 235 300 L238 330 Q165 300 92 330 Z" fill="#B57A58"/>
+      <ellipse cx="165" cy="485" rx="120" ry="18" fill="#000" opacity=".12"/>
+    </svg>
+    <div class="brandbar"><span class="brand">اسم البراند</span><span class="latin">vol. 03</span></div>
+    <div class="copy">
+      <span class="latin caps">slow mornings</span>
+      <h1>صباحات هادئة تشبهك</h1>
+      <p class="lead">قهوتك، ضوء الشمس، وعشر دقائق لنفسك قبل زحمة اليوم.</p>
+    </div>
+    <div class="foot ltr">@yourbrand</div>
+  </section>
+
+</body>
+</html>

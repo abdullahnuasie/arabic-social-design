@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!--
+  TEMPLATE  tips-carousel · كاروسيل نصائح (غلاف + 3 نصائح + خاتمة) · style: Warm Earthy · 1080×1350 ×5
+  One shared frame: same header, margins, number style and footer on every slide; only content changes.
+  Edit:  :root tokens · cover title · each .tip (number, icon class, title ≤ 6 words, body ≤ 22 words)
+         · closing CTA · .dots (mark the current slide with class="on") · slide numbers.
+  Add/remove tip slides by copying a <section>; keep total ≤ 10 and update every "0X / 0N".
+  Render with --sheet to review the whole set side by side.
+-->
+<link rel="stylesheet" href="kit/fonts/fonts.css">
+<link rel="stylesheet" href="kit/base.css">
+<link rel="stylesheet" href="kit/icons.css">
+<style>
+  :root {
+    --bg: #EFE5D8; --surface: #F8F2EA; --ink: #3A2A21; --muted: #6A5546; --accent: #A84B26; --accent-ink: #FFF8F0;
+    --olive: #6B6B45; --line: rgba(58, 42, 33, .18);
+    --font-display: 'Readex Pro'; --font-body: 'Readex Pro'; --font-latin: 'Cormorant Garamond';
+    --m: 84px; --grain: .12;
+  }
+  .canvas { background: radial-gradient(900px 700px at 90% 0%, #F6EEE3, transparent 70%), var(--bg); }
+
+  /* shared frame */
+  .hdr { position: absolute; top: 72px; right: var(--m); left: var(--m);
+         display: flex; justify-content: space-between; align-items: center; }
+  .hdr .brand { font-weight: 600; font-size: 30px; line-height: 1.3; }
+  .hdr .slide-no { font-size: 34px; color: var(--muted); font-style: italic; }
+  .ftr { position: absolute; bottom: 72px; right: var(--m); left: var(--m);
+         display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 28px; line-height: 1.3; }
+
+  /* cover */
+  .cover-blob { position: absolute; width: 760px; height: 760px; left: -170px; bottom: -150px; background: #E2CDB5; }
+  .cover-sun  { position: absolute; width: 230px; height: 230px; left: 150px; bottom: 380px; border-radius: 50%; background: var(--accent); }
+  .cover-copy { position: absolute; top: 250px; right: var(--m); width: 820px; display: flex; flex-direction: column; gap: 26px; }
+  .cover-copy .kicker { font-size: 32px; }
+  .cover-copy h1 { font-size: 112px; font-weight: 700; line-height: 1.18; }
+  .cover-copy .lead { color: var(--muted); max-width: 640px; }
+  .swipe { display: flex; align-items: center; gap: 14px; font-weight: 600; color: var(--ink); }
+  .swipe .icon { font-size: 34px; color: var(--accent); }
+
+  /* tip slides */
+  .big-no { position: absolute; bottom: 40px; left: 50px; font-family: var(--font-latin); font-style: italic; font-weight: 500;
+            font-size: 600px; line-height: .9; color: var(--accent); opacity: .12; direction: ltr; }
+  .tip { position: absolute; right: var(--m); left: var(--m); top: 190px; bottom: 300px;
+         display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+  .tip .ico { width: 132px; height: 132px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow);
+              display: grid; place-items: center; color: var(--accent); font-size: 64px; }
+  .tip h2 { font-size: 92px; font-weight: 700; line-height: 1.2; max-width: 880px; }
+  .tip p { font-size: 44px; line-height: 1.7; color: var(--muted); max-width: 840px; }
+  .tip .note { align-self: flex-start; display: flex; gap: 14px; align-items: center; background: var(--surface);
+               border-radius: 20px; padding: 20px 30px; font-size: 34px; line-height: 1.5; color: var(--ink); }
+  .tip .note .icon { color: var(--olive); font-size: 34px; }
+
+  /* closing */
+  .end { position: absolute; right: var(--m); left: var(--m); top: 190px; bottom: 200px;
+         display: flex; flex-direction: column; justify-content: center; gap: 44px; }
+  .end h2 { font-size: 92px; font-weight: 700; line-height: 1.2; }
+  .actions { display: flex; gap: 22px; }
+  .act { flex: 1; background: var(--surface); border-radius: 28px; padding: 36px 20px 30px; text-align: center;
+         display: flex; flex-direction: column; align-items: center; gap: 16px; box-shadow: var(--shadow);
+         font-size: 32px; font-weight: 600; line-height: 1.35; }
+  .act .icon { font-size: 60px; color: var(--accent); }
+  .handle { font-family: var(--font-latin); font-size: 44px; font-style: italic; }
+</style>
+</head>
+<body>
+
+  <!-- 1 · cover -->
+  <section class="canvas grain" data-format="portrait" data-name="cover">
+    <div class="cover-blob blob" aria-hidden="true"></div>
+    <div class="cover-sun" aria-hidden="true"></div>
+    <div class="hdr"><span class="brand">اسم البراند</span><span class="slide-no">01 / 05</span></div>
+    <div class="cover-copy">
+      <p class="kicker">دليل سريع</p>
+      <h1>3 عادات صباحية تغيّر يومك</h1>
+      <p class="lead">خطوات صغيرة تأخذ عشر دقائق فقط.</p>
+    </div>
+    <div class="ftr"><span class="swipe">اسحب للمزيد <span class="icon i-chevrons-left"></span></span><span></span></div>
+  </section>
+
+  <!-- 2 · tip -->
+  <section class="canvas grain" data-format="portrait" data-name="tip-1">
+    <div class="big-no" aria-hidden="true" data-deco>1</div>
+    <div class="hdr"><span class="brand">اسم البراند</span><span class="slide-no">02 / 05</span></div>
+    <div class="tip">
+      <div class="ico"><span class="icon i-droplet"></span></div>
+      <h2>كوب ماء قبل القهوة</h2>
+      <p>جسمك يصحو عطشان بعد ساعات النوم، والماء أول شيء يعيد له نشاطه.</p>
+      <div class="note"><span class="icon i-lightbulb"></span>جهّز الكوب بجانب سريرك من الليل.</div>
+    </div>
+    <div class="ftr"><div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div><span class="ltr">@yourbrand</span></div>
+  </section>
+
+  <!-- 3 · tip -->
+  <section class="canvas grain" data-format="portrait" data-name="tip-2">
+    <div class="big-no" aria-hidden="true" data-deco>2</div>
+    <div class="hdr"><span class="brand">اسم البراند</span><span class="slide-no">03 / 05</span></div>
+    <div class="tip">
+      <div class="ico"><span class="icon i-sunrise"></span></div>
+      <h2>خمس دقائق في ضوء الشمس</h2>
+      <p>الضوء الطبيعي في الصباح يضبط ساعتك الداخلية ويحسّن مزاجك.</p>
+      <div class="note"><span class="icon i-lightbulb"></span>اشرب قهوتك عند النافذة.</div>
+    </div>
+    <div class="ftr"><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div><span class="ltr">@yourbrand</span></div>
+  </section>
+
+  <!-- 4 · tip -->
+  <section class="canvas grain" data-format="portrait" data-name="tip-3">
+    <div class="big-no" aria-hidden="true" data-deco>3</div>
+    <div class="hdr"><span class="brand">اسم البراند</span><span class="slide-no">04 / 05</span></div>
+    <div class="tip">
+      <div class="ico"><span class="icon i-book-open"></span></div>
+      <h2>صفحة واحدة قبل الجوال</h2>
+      <p>ابدأ بشيء يغذّي عقلك قبل أن تغرق في الإشعارات والرسائل.</p>
+      <div class="note"><span class="icon i-lightbulb"></span>اترك الجوال في غرفة أخرى أول ربع ساعة.</div>
+    </div>
+    <div class="ftr"><div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></div><span class="ltr">@yourbrand</span></div>
+  </section>
+
+  <!-- 5 · closing -->
+  <section class="canvas grain" data-format="portrait" data-name="save">
+    <div class="hdr"><span class="brand">اسم البراند</span><span class="slide-no">05 / 05</span></div>
+    <div class="end">
+      <p class="kicker">قبل ما تروح</p>
+      <h2>جرّبها أسبوعًا وقل لنا الفرق</h2>
+      <div class="actions">
+        <div class="act"><span class="icon i-bookmark"></span>احفظ البوست</div>
+        <div class="act"><span class="icon i-share-2"></span>أرسله لصديق</div>
+        <div class="act"><span class="icon i-message-circle"></span>شاركنا رأيك</div>
+      </div>
+    </div>
+    <div class="ftr"><div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div><span class="handle ltr">@yourbrand</span></div>
+  </section>
+
+</body>
+</html>

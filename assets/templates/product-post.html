@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!--
+  TEMPLATE  product-post · منتج داخل إطار قوس · style: Soft Minimal · 1080×1350 (portrait)
+  Edit:  :root tokens · .brand · .latin tag · kicker · h1 · .lead · price · CTA · .handle
+  Photo: replace the .photo-placeholder div inside .arch-wrap with
+           <img class="cutout" src="images/product.png" alt="">     (transparent cut-out: best)
+         or a normal photo:  <div class="photo fill"><img src="images/photo.jpg" alt=""></div>
+         and set --arch to transparent if the photo fills the arch.
+  Copy budget: kicker ≤ 3 words · h1 ≤ 6 words (2 lines) · lead ≤ 14 words · CTA ≤ 3 words.
+-->
+<link rel="stylesheet" href="kit/fonts/fonts.css">
+<link rel="stylesheet" href="kit/base.css">
+<link rel="stylesheet" href="kit/icons.css">
+<style>
+  :root {
+    --bg: #F4EEE6; --ink: #2E2723; --muted: #6C5D53; --accent: #8F5238; --accent-ink: #FFFFFF;
+    --arch: #E5D6C5; --line: rgba(46, 39, 35, .16);
+    --font-display: 'El Messiri'; --font-body: 'IBM Plex Sans Arabic'; --font-latin: 'Cormorant Garamond';
+    --m: 76px; --grain: .08;
+  }
+  .top { position: absolute; top: var(--m); right: var(--m); left: var(--m);
+         display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-family: var(--font-display); font-weight: 700; font-size: 42px; line-height: 1.2; }
+  .top .latin { font-size: 30px; color: var(--muted); font-style: italic; }
+
+  .head { position: absolute; top: 178px; right: var(--m); left: var(--m); }
+  .head .kicker { margin-bottom: 10px; }
+  .head h1 { font-size: 96px; line-height: 1.2; max-width: 860px; }
+
+  .arch-wrap { position: absolute; left: var(--m); top: 500px; width: 500px; height: 690px;
+               background: var(--arch); display: grid; place-items: end center; }
+  .arch-wrap > img { width: 88%; height: 92%; object-fit: contain; object-position: bottom; }
+  .arch-wrap .photo-placeholder { position: absolute; inset: 0; }
+  .sun { position: absolute; left: calc(var(--m) + 370px); top: 520px; width: 116px; height: 116px;
+         border-radius: 50%; background: var(--accent); opacity: .85; }
+
+  .side { position: absolute; right: var(--m); top: 560px; bottom: 160px; width: 380px;
+          display: flex; flex-direction: column; gap: 34px; }
+  .side .notes { display: flex; flex-direction: column; gap: 14px; font-size: 30px; line-height: 1.4; }
+  .side .notes span { display: flex; align-items: center; gap: 14px; }
+  .side .notes .icon { color: var(--accent); font-size: 32px; }
+  .side .lead { font-size: 34px; line-height: 1.7; color: var(--muted); }
+  .price { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .price .now { font-weight: 700; font-size: 66px; line-height: 1.2; }
+  .price .cur { font-size: 30px; font-weight: 500; }
+  .price .was { font-size: 32px; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .side .pill { align-self: flex-start; font-size: 34px; }
+
+  .bottom { position: absolute; bottom: var(--m); right: var(--m); left: var(--m); padding-top: 24px;
+            border-top: 2px solid var(--line); display: flex; justify-content: space-between; align-items: center;
+            font-size: 28px; color: var(--muted); line-height: 1.3; }
+  .bottom .row { gap: 12px; }
+  .bottom .icon { font-size: 30px; color: var(--accent); }
+</style>
+</head>
+<body>
+  <section class="canvas grain" data-format="portrait" data-name="product">
+    <div class="top">
+      <div class="brand">اسم البراند</div>
+      <span class="latin">Est. 2026</span>
+    </div>
+
+    <div class="head">
+      <p class="kicker">إصدار جديد</p>
+      <h1>رائحة الصباح في كل يوم</h1>
+    </div>
+
+    <div class="arch-wrap arch" data-key="product">
+      <div class="photo-placeholder">صورة المنتج</div>
+    </div>
+    <div class="sun" aria-hidden="true"></div>
+
+    <div class="side">
+      <p class="lead">نفحات دافئة من العود والفانيلا تدوم معك طوال اليوم.</p>
+      <div class="notes">
+        <span><span class="icon i-leaf"></span>عود كمبودي</span>
+        <span><span class="icon i-flower-2"></span>فانيلا وكهرمان</span>
+      </div>
+      <div class="spacer"></div>
+      <div class="price">
+        <span class="now"><span class="num">189</span> <span class="cur">ر.س</span></span>
+        <span class="was"><span class="num">240</span></span>
+      </div>
+      <span class="pill">اطلب الآن</span>
+    </div>
+
+    <div class="bottom">
+      <span class="row"><span class="icon i-instagram"></span><span class="ltr">@yourbrand</span></span>
+      <span class="row"><span class="icon i-truck"></span>توصيل لكل المدن</span>
+    </div>
+  </section>
+</body>
+</html>

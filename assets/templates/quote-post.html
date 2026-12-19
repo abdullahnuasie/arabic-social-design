@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!--
+  TEMPLATE  quote-post · اقتباس / فكرة اليوم · style: Editorial Magazine · 1080×1080 (square)
+  Square posts are cropped to 3:4 on the profile grid: keep words ≥135px from the left/right edges
+  (this template uses 150px side margins for that reason).
+  Edit:  :root tokens · .issue labels · the quote (≤ 22 words) · .who · .brand
+  Only quote real, attributable sayings or the brand's own words; never invent a quote for a real person.
+-->
+<link rel="stylesheet" href="kit/fonts/fonts.css">
+<link rel="stylesheet" href="kit/base.css">
+<link rel="stylesheet" href="kit/icons.css">
+<style>
+  :root {
+    --bg: #F6F2EC; --ink: #1B1816; --muted: #5F5852; --accent: #A3432C; --line: rgba(27, 24, 22, .2);
+    --font-display: 'Amiri'; --font-body: 'IBM Plex Sans Arabic'; --font-latin: 'Playfair Display';
+    --side: 150px; --grain: .09;
+  }
+  .masthead { position: absolute; top: 70px; right: var(--side); left: var(--side);
+              display: flex; justify-content: space-between; align-items: baseline;
+              padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead .label { font-weight: 600; font-size: 28px; line-height: 1.4; }
+  .masthead .latin { font-size: 26px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  .quote { position: absolute; top: 160px; bottom: 170px; right: var(--side); left: var(--side);
+           display: flex; flex-direction: column; justify-content: center; }
+  .mark { font-family: 'Amiri'; font-weight: 700; font-size: 260px; line-height: .8; height: 130px;
+          color: var(--accent); margin-right: -14px; }
+  .quote p { font-family: var(--font-display); font-weight: 700; font-size: 70px; line-height: 1.55; text-wrap: balance; }
+  .quote p em { font-style: normal; color: var(--accent); }
+
+  .foot { position: absolute; bottom: 80px; right: var(--side); left: var(--side);
+          display: flex; justify-content: space-between; align-items: center; }
+  .who { display: flex; align-items: center; gap: 20px; font-size: 32px; font-weight: 600; line-height: 1.3; }
+  .who .rule.short { width: 60px; }
+  .brand { font-size: 28px; color: var(--muted); line-height: 1.3; }
+</style>
+</head>
+<body>
+  <section class="canvas grain" data-format="square" data-name="quote">
+    <div class="masthead">
+      <span class="label">فكرة الأسبوع</span>
+      <span class="latin">No. <span class="num">12</span></span>
+    </div>
+
+    <div class="quote">
+      <div class="mark" aria-hidden="true" data-deco>”</div>
+      <p>البساطة ليست أن تملك أقل، بل أن تترك مساحة <em>لما يهمّك</em> فعلًا.</p>
+    </div>
+
+    <div class="foot">
+      <div class="who"><span class="rule short"></span>اسم البراند</div>
+      <span class="brand ltr">@yourbrand</span>
+    </div>
+  </section>
+</body>
+</html>

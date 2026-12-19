@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!--
+  TEMPLATE  occasion-post · تهنئة مناسبة (رمضان / عيد / يوم وطني) · style: Occasion Heritage · 1080×1350
+  Edit:  :root tokens · .greet (the greeting, ≤ 3 words) · .sub (one line) · .brand
+  Variants:  Eid → .greet "عيدكم مبارك", swap the crescent for i-sparkles or keep it.
+             National day → set --bg/--gold to the country's colours, replace the crescent with the brand mark,
+             and use 'Reem Kufi' or 'El Messiri' for .greet instead of Ruqaa.
+  Keep religious phrases exactly right; do not decorate sacred text (no Quran verses as decoration).
+-->
+<link rel="stylesheet" href="kit/fonts/fonts.css">
+<link rel="stylesheet" href="kit/base.css">
+<link rel="stylesheet" href="kit/icons.css">
+<style>
+  :root {
+    --bg: #0E1A2B; --ink: #F3E9D2; --muted: #C9BFA8; --gold: #CFA864; --accent: #CFA864;
+    --font-display: 'Aref Ruqaa'; --font-body: 'Amiri'; --font-latin: 'Cormorant Garamond';
+    --m: 80px; --grain: .16;
+  }
+  .canvas { background: radial-gradient(800px 900px at 50% 42%, #1A2C45 0%, var(--bg) 72%); }
+  .canvas.grain::after { mix-blend-mode: screen; opacity: .08; }
+  .pattern { position: absolute; inset: 0; color: var(--gold); opacity: .16; --tile: 110px; }
+  .pattern-fade { position: absolute; inset: 0;
+                  background: radial-gradient(520px 640px at 50% 44%, var(--bg) 35%, transparent 100%); opacity: .92; }
+
+  .window { position: absolute; left: 50%; top: 170px; transform: translateX(-50%); width: 700px; height: 760px;
+            border: 3px solid var(--gold); border-bottom: none; }
+  .window::before { content: ""; position: absolute; inset: 22px 22px 0; border: 1.5px solid rgba(207, 168, 100, .55);
+                    border-bottom: none; border-radius: 9999px 9999px 0 0; }
+  .crescent { position: absolute; left: 50%; top: 330px; transform: translateX(-50%); width: 210px; height: 210px; }
+  .lamp-line { position: absolute; left: 50%; top: 170px; width: 2px; height: 120px; background: var(--gold); transform: translateX(-50%); }
+  .star { position: absolute; color: var(--gold); }
+
+  .greet { position: absolute; top: 640px; right: var(--m); left: var(--m); text-align: center;
+           font-family: var(--font-display); font-weight: 700; font-size: 150px; line-height: 1.35; color: var(--ink); }
+  .sub { position: absolute; top: 965px; right: var(--m); left: var(--m); text-align: center;
+         font-family: var(--font-body); font-size: 46px; line-height: 1.6; color: var(--muted); }
+  .divider { position: absolute; top: 1085px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; color: var(--gold); }
+  .divider i { display: block; width: 110px; height: 1.5px; background: currentColor; opacity: .7; }
+  .divider .icon { font-size: 30px; }
+  .brand { position: absolute; bottom: 90px; right: var(--m); left: var(--m); text-align: center;
+           font-family: 'El Messiri'; font-weight: 600; font-size: 38px; line-height: 1.3; color: var(--ink); }
+  .brand small { display: block; font-family: var(--font-latin); font-size: 26px; color: var(--muted); font-weight: 500; }
+</style>
+</head>
+<body>
+  <section class="canvas grain" data-format="portrait" data-name="ramadan">
+    <div class="pattern pattern-star8" aria-hidden="true"></div>
+    <div class="pattern-fade" aria-hidden="true"></div>
+
+    <div class="window arch" aria-hidden="true"></div>
+    <div class="lamp-line" aria-hidden="true"></div>
+    <svg class="crescent" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><mask id="cut"><rect width="200" height="200" fill="#fff"/><circle cx="128" cy="82" r="78" fill="#000"/></mask></defs>
+      <circle cx="100" cy="100" r="88" fill="#CFA864" mask="url(#cut)"/>
+    </svg>
+    <span class="star icon i-sparkle" style="font-size:44px; left:300px; top:330px"></span>
+    <span class="star icon i-sparkle" style="font-size:28px; left:750px; top:270px"></span>
+
+    <div class="greet">رمضان كريم</div>
+    <div class="sub">تقبّل الله منّا ومنكم صالح الأعمال</div>
+    <div class="divider" aria-hidden="true"><i></i><span class="icon i-moon-star"></span><i></i></div>
+
+    <div class="brand">اسم البراند<small class="ltr">@yourbrand</small></div>
+  </section>
+</body>
+</html>
